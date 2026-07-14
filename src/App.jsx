@@ -5,7 +5,6 @@ import AppTopbar from './components/layout/AppTopbar';
 import SplashScreen from './components/layout/SplashScreen';
 import HomeDashboard from './components/home/HomeDashboard';
 import DetailScreen from './components/views/DetailScreen';
-import FavoritesScreen from './components/views/FavoritesScreen';
 import GuideScreen from './components/views/GuideScreen';
 import LanguageScreen from './components/views/LanguageScreen';
 import ListScreen from './components/views/ListScreen';
@@ -13,6 +12,7 @@ import MapScreen from './components/views/MapScreen';
 import PlannerScreen from './components/views/PlannerScreen';
 import PlacesScreen from './components/views/PlacesScreen';
 import WeatherScreen from './components/views/WeatherScreen';
+import FavoritesScreen from './components/views/FavoritesScreen';
 import {
   homeHighlights,
   languages,
@@ -150,7 +150,14 @@ function App() {
       />
 
       <div className="app-frame">
-        <AppTopbar copy={copy} weather={weather} language={language} currentScreen={screen} onNavigate={setScreen} />
+        <AppTopbar
+          copy={copy}
+          weather={weather}
+          language={language}
+          onSelectLanguage={setLanguage}
+          languages={languages}
+          currentScreen={screen}
+          onNavigate={setScreen} />
 
         <main className="screen-area">
           {screen === 'home' && (
@@ -256,19 +263,6 @@ function App() {
               backLabel={copy.back}
               onBack={() => setScreen('home')}
               weather={weather}
-            />
-          )}
-
-          {screen === 'language' && (
-            <LanguageScreen
-              copy={copy}
-              title={copy.language}
-              subtitle={copy.appName}
-              backLabel={copy.back}
-              onBack={() => setScreen('home')}
-              languages={languages}
-              currentLanguage={language}
-              onSelectLanguage={setLanguage}
             />
           )}
 

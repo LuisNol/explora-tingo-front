@@ -1,4 +1,4 @@
-function AppTopbar({ copy, weather, language, currentScreen, onNavigate }) {
+function AppTopbar({ copy, weather, language, onSelectLanguage, languages, currentScreen, onNavigate }) {
   const currentLabel = copy[currentScreen] ?? copy.home;
 
   return (
@@ -12,16 +12,17 @@ function AppTopbar({ copy, weather, language, currentScreen, onNavigate }) {
         <button type="button" className="chip-button" onClick={() => onNavigate('weather')}>
           🌦️ {weather.temperature}
         </button>
-        <button
-          type="button"
-          className="chip-button chip-button--icon"
-          onClick={() => onNavigate('language')}
-          aria-label={language === 'es' ? 'Cambiar idioma' : 'Change language'}
-          title={language === 'es' ? 'Cambiar idioma' : 'Change language'}
-        >
+        <label className="language-select language-select--topbar" htmlFor="language-select-topbar">
+          <span className="sr-only">{copy.selectLanguage}</span>
           <span aria-hidden="true">🌍</span>
-          <span className="sr-only">{language === 'es' ? 'Idioma' : 'Language'}</span>
-        </button>
+          <select id="language-select-topbar" value={language} onChange={(e) => onSelectLanguage(e.target.value)}>
+            {languages.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.name}
+              </option>
+            ))}
+          </select>
+        </label>
       </div>
     </header>
   );

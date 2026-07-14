@@ -197,7 +197,6 @@ export const navigationSections = [
   { key: 'map', icon: '🗺️', screen: 'map', group: 'Descubrir' },
   { key: 'guide', icon: '🎧', screen: 'guide', group: 'Descubrir' },
   { key: 'planner', icon: '🗓️', screen: 'planner', group: 'Planificar' },
-  { key: 'language', icon: '🌍', screen: 'language', group: 'Configurar' },
   { key: 'favorites', icon: '❤️', screen: 'favorites', group: 'Guardar' },
   { key: 'climate', icon: '🌦️', screen: 'weather', group: 'Descubrir' },
 ];
@@ -225,6 +224,5 @@ export const sectionGroups = {
   Descubrir: ['places', 'map', 'guide', 'climate'],
   Viajar: ['hotels', 'restaurants'],
   Planificar: ['planner'],
-  Configurar: ['language'],
   Guardar: ['favorites'],
 };
