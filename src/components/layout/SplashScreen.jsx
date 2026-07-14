@@ -7,11 +7,9 @@ function SplashScreen({ copy, heroImage }) {
         </div>
         <p className="eyebrow">{copy.appName}</p>
         <h1>{copy.tagline}</h1>
-        <div className="splash-loading-panel">
+        <div className="splash-loading-panel" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="loader-circular" aria-label={copy.loading}></div>
           <p>{copy.loading}</p>
-          <div className="loader-track" aria-hidden="true">
-            <span className="loader-bar" />
-          </div>
         </div>
       </div>
     </div>

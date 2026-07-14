@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from 'react';
 import heroImage from './assets/hero.png';
 import AppSidebar from './components/layout/AppSidebar';
 import AppTopbar from './components/layout/AppTopbar';
-import SplashScreen from './components/layout/SplashScreen';
 import HomeDashboard from './components/home/HomeDashboard';
 import DetailScreen from './components/views/DetailScreen';
 import GuideScreen from './components/views/GuideScreen';
@@ -31,7 +30,7 @@ import { buildItinerary, matchesQuery } from './utils/tingoHelpers';
 const defaultFavorites = ['bella-durmiente', 'laguna-milagros'];
 
 function App() {
-  const [screen, setScreen] = useState('splash');
+  const [screen, setScreen] = useState('home');
   const [selectedPlaceId, setSelectedPlaceId] = useState('bella-durmiente');
   const [placeSearch, setPlaceSearch] = useState('');
   const [hotelSearch, setHotelSearch] = useState('');
@@ -49,18 +48,6 @@ function App() {
   const [guideTarget, setGuideTarget] = useState('bella-durmiente');
 
   const copy = strings[language];
-
-  useEffect(() => {
-    if (screen !== 'splash') {
-      return undefined;
-    }
-
-    const timer = window.setTimeout(() => {
-      setScreen('home');
-    }, 3000);
-
-    return () => window.clearTimeout(timer);
-  }, [screen]);
 
   useEffect(() => {
     localStorage.setItem(storageKeys.favorites, JSON.stringify(favorites));
@@ -130,10 +117,6 @@ function App() {
 
   function renderStars(rating) {
     return '★★★★★'.slice(0, rating);
-  }
-
-  if (screen === 'splash') {
-    return <SplashScreen copy={copy} heroImage={heroImage} />;
   }
 
   return (
